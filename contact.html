@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - TechCorp Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.8); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-slide-up { animation: slideInUp 0.6s ease-out; }
+        .animate-fade-in { animation: fadeIn 1s ease-out; }
+        .hover-lift { transition: transform 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-10px); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #16a34a; }
+
+        .form-input:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        /* Mobile menu transition */
+        .mobile-menu-transition {
+            transition: max-height 0.5s ease, opacity 0.3s ease;
+        }
+
+        /* Added light sea green background */
+        body {
+            background-color: #f0fdfa; /* Light sea green background */
+        }
+        
+        /* Fix for mobile menu button positioning */
+        @media (max-width: 767px) {
+            .nav-container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            #mobile-menu-btn {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+     <!-- Navigation - Fixed -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-200 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 nav-container">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-green-600 animate-pulse-glow">TechCorp Solutions</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Home</a>
+                        <a href="about.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">About</a>
+                        <a href="services.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Services</a>
+                        <a href="portfolio.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Portfolio</a>
+                        <a href="contact.html" class="bg-green-600 text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:bg-green-700 hover:scale-105">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button - Fixed positioning -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-green-600 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 mobile-menu-transition max-h-0 overflow-hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">About</a>
+                <a href="services.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Services</a>
+                <a href="portfolio.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Portfolio</a>
+                <a href="contact.html" class="block px-3 py-2 text-green-600 font-medium hover:bg-green-50 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Rest of your contact page content remains the same -->
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Added professional hero background image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" alt="Modern office with team collaboration" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-900/80 via-emerald-800/70 to-lime-900/80"></div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-green-200/20 rounded-full animate-float" data-aos="fade-right"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 bg-lime-200/20 rounded-full animate-float" style="animation-delay: 2s;" data-aos="fade-left"></div>
+        <div class="absolute bottom-20 left-20 w-24 h-24 bg-emerald-200/20 rounded-full animate-float" style="animation-delay: 4s;" data-aos="fade-up"></div>
+        
+        <div class="max-w-7xl mx-auto text-center relative z-10 text-white">
+            <div class="inline-block mb-4 px-4 py-2 bg-white/20 backdrop-blur-sm text-white rounded-full text-sm font-medium border border-white/30 animate-float" data-aos="fade-up">
+                💬 Let's Start a Conversation
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-up" data-aos-delay="100">
+                Get In <span class="text-green-300">Touch</span>
+            </h1>
+            <p class="text-xl max-w-3xl mx-auto leading-relaxed mb-8 opacity-90" data-aos="fade-up" data-aos-delay="200">
+                Ready to transform your business with innovative technology solutions? Reach out to our team of experts and let's discuss how we can help you achieve your goals.
+            </p>
+            
+            <!-- Quick Contact Options -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12" data-aos="fade-up" data-aos-delay="300">
+                <a href="tel:+15551234567" class="group bg-white text-green-600 hover:bg-green-50 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-lg flex items-center">
+                    <i data-lucide="phone" class="w-5 h-5 mr-2 group-hover:animate-pulse"></i>
+                    Call Now: +1 (555) 123-4567
+                </a>
+                <a href="mailto:hello@techcorpsolutions.com" class="group border-2 border-white text-white hover:bg-white hover:text-green-600 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 flex items-center">
+                    <i data-lucide="mail" class="w-5 h-5 mr-2 group-hover:animate-pulse"></i>
+                    Email Us Directly
+                </a>
+            </div>
+        </div>
+        
+        <!-- Added scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce" data-aos="fade-up" data-aos-delay="500">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- Contact Form & Info Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100" data-aos="fade-right">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">Send Us a Message</h2>
+                        <p class="text-gray-600">Have a project in mind or need technical consultation? Fill out the form below and our team will get back to you within 24 hours.</p>
+                    </div>
+                    
+                    <form class="space-y-6" id="contact-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="animate-slide-up">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">First Name *</label>
+                                <input type="text" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300" placeholder="John">
+                            </div>
+                            <div class="animate-slide-up" style="animation-delay: 0.1s;">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="animate-slide-up" style="animation-delay: 0.2s;">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300" placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="animate-slide-up" style="animation-delay: 0.3s;">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300" placeholder="+1 (555) 123-4567">
+                        </div>
+                        
+                        <div class="animate-slide-up" style="animation-delay: 0.4s;">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Company</label>
+                            <input type="text" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300" placeholder="Your Company Name">
+                        </div>
+                        
+                        <div class="animate-slide-up" style="animation-delay: 0.5s;">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Project Type</label>
+                            <select class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                                <option value="">Select a service</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="mobile-development">Mobile Development</option>
+                                <option value="cloud-solutions">Cloud Solutions</option>
+                                <option value="ai-ml">AI & Machine Learning</option>
+                                <option value="data-analytics">Data Analytics</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                                <option value="consulting">Technology Consulting</option>
+                            </select>
+                        </div>
+                        
+                        <div class="animate-slide-up" style="animation-delay: 0.6s;">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Project Budget</label>
+                            <select class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                                <option value="">Select budget range</option>
+                                <option value="under-10k">Under $10,000</option>
+                                <option value="10k-25k">$10,000 - $25,000</option>
+                                <option value="25k-50k">$25,000 - $50,000</option>
+                                <option value="50k-100k">$50,000 - $100,000</option>
+                                <option value="over-100k">Over $100,000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="animate-slide-up" style="animation-delay: 0.7s;">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Message *</label>
+                            <textarea rows="5" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 resize-none" placeholder="Tell us about your project or inquiry..."></textarea>
+                        </div>
+                        
+                        <div class="animate-slide-up" style="animation-delay: 0.8s;">
+                            <button type="submit" class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center group">
+                                <span>Send Message</span>
+                                <i data-lucide="send" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8" data-aos="fade-left">
+                    
+                    <!-- Office Location -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 hover-lift" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse-glow">
+                                <i data-lucide="map-pin" class="w-7 h-7 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-3">Visit Our Office</h3>
+                                <p class="text-gray-600 mb-4">123 Innovation Drive<br>Tech City, TC 12345<br>United States</p>
+                                <p class="text-sm text-gray-500">Monday - Friday: 9:00 AM - 6:00 PM EST<br>Saturday: 10:00 AM - 2:00 PM EST</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone Contact -->
+                    <div class="bg-gradient-to-br from-lime-50 to-green-50 rounded-2xl p-8 hover-lift" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-lime-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse-glow">
+                                <i data-lucide="phone" class="w-7 h-7 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-3">Call Us</h3>
+                                <p class="text-gray-600 mb-4">
+                                    <a href="tel:+15551234567" class="text-lime-600 hover:text-lime-700 font-semibold">+1 (555) 123-4567</a><br>
+                                    <a href="tel:+15551234568" class="text-lime-600 hover:text-lime-700 font-semibold">+1 (555) 123-4568</a> (Support)
+                                </p>
+                                <p class="text-sm text-gray-500">Our team is available to answer your calls during business hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Contact -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-8 hover-lift" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse-glow">
+                                <i data-lucide="mail" class="w-7 h-7 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-3">Email Us</h3>
+                                <p class="text-gray-600 mb-4">
+                                    <a href="mailto:hello@techcorpsolutions.com" class="text-emerald-600 hover:text-emerald-700 font-semibold">hello@techcorpsolutions.com</a><br>
+                                    <a href="mailto:support@techcorpsolutions.com" class="text-emerald-600 hover:text-emerald-700 font-semibold">support@techcorpsolutions.com</a>
+                                </p>
+                                <p class="text-sm text-gray-500">We respond to all emails within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="bg-gradient-to-br from-gray-50 to-slate-50 rounded-2xl p-8 hover-lift" data-aos="fade-up" data-aos-delay="400">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse-glow">
+                                <i data-lucide="share-2" class="w-7 h-7 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-3">Follow Us</h3>
+                                <p class="text-gray-600 mb-4">Stay updated with our latest projects and insights</p>
+                                <div class="flex space-x-3">
+                                    <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors hover:scale-110" data-aos="fade-up" data-aos-delay="100">
+                                        <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center hover:bg-sky-600 transition-colors hover:scale-110" data-aos="fade-up" data-aos-delay="200">
+                                        <i data-lucide="twitter" class="w-5 h-5 text-white"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center hover:bg-blue-800 transition-colors hover:scale-110" data-aos="fade-up" data-aos-delay="300">
+                                        <i data-lucide="linkedin" class="w-5 h-5 text-white"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-900 transition-colors hover:scale-110" data-aos="fade-up" data-aos-delay="400">
+                                        <i data-lucide="github" class="w-5 h-5 text-white"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Frequently Asked <span class="text-green-600">Questions</span>
+                </h2>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    Find answers to common questions about our services and processes
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-question w-full text-left p-6 font-semibold text-gray-800 hover:text-green-600 transition-colors flex justify-between items-center">
+                        How quickly do you respond to inquiries?
+                        <i data-lucide="chevron-down" class="w-5 h-5 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 text-gray-600">
+                        We pride ourselves on quick response times. You can expect to hear back from our team within 24 hours of submitting your inquiry. For urgent matters, we recommend calling our direct line.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <button class="faq-question w-full text-left p-6 font-semibold text-gray-800 hover:text-green-600 transition-colors flex justify-between items-center">
+                        What is your typical project timeline?
+                        <i data-lucide="chevron-down" class="w-5 h-5 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 text-gray-600">
+                        Project timelines vary based on complexity and scope. Simple websites may take 4-6 weeks, while complex applications can take 3-6 months. After our initial consultation, we'll provide a detailed timeline for your specific project.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <button class="faq-question w-full text-left p-6 font-semibold text-gray-800 hover:text-green-600 transition-colors flex justify-between items-center">
+                        Do you offer ongoing support after project completion?
+                        <i data-lucide="chevron-down" class="w-5 h-5 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 text-gray-600">
+                        Yes, we offer various support packages to ensure your solution continues to perform optimally. Our support options include maintenance, updates, troubleshooting, and feature enhancements.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="400">
+                    <button class="faq-question w-full text-left p-6 font-semibold text-gray-800 hover:text-green-600 transition-colors flex justify-between items-center">
+                        Can you work with our existing technology stack?
+                        <i data-lucide="chevron-down" class="w-5 h-5 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 text-gray-600">
+                        Absolutely. Our team is experienced with a wide range of technologies and platforms. We'll work with your existing stack or recommend improvements based on your specific needs and goals.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section (New) -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Find Our <span class="text-green-600">Office</span>
+                </h2>
+                <p class="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+                    Visit our headquarters or schedule a meeting with our team
+                </p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg" data-aos="zoom-in">
+                <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg overflow-hidden">
+                    <!-- Placeholder for map - in a real implementation you would use Google Maps or similar -->
+                    <div class="w-full h-96 bg-gray-300 rounded-lg flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="map" class="w-16 h-16 text-gray-500 mx-auto mb-4"></i>
+                            <p class="text-gray-600">Interactive map would be displayed here</p>
+                            <p class="text-sm text-gray-500 mt-2">123 Innovation Drive, Tech City, TC 12345</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Address</h3>
+                        <p class="text-gray-600">123 Innovation Drive<br>Tech City, TC 12345</p>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="clock" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Business Hours</h3>
+                        <p class="text-gray-600">Mon-Fri: 9am - 6pm EST<br>Sat: 10am - 2pm EST</p>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="calendar" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Schedule a Visit</h3>
+                        <p class="text-gray-600">Contact us to schedule<br>an in-person meeting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-green-400 mb-4">TechCorp Solutions</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Transforming businesses through innovative technology solutions and digital excellence. Partner with us to bring your vision to life.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-300 hover:text-green-400 transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-green-400 transition-colors">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-300 hover:text-green-400 transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-green-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-green-400"></i>
+                            123 Innovation Drive, Tech City
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2 text-green-400"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2 text-green-400"></i>
+                            hello@techcorpsolutions.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 TechCorp Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/1234567890" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 z-50" data-aos="fade-left" data-aos-delay="1000">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 w-12 h-12 bg-gray-800 hover:bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 z-50 opacity-0 pointer-events-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Initialize AOS with more options
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic',
+            delay: 100
+        });
+
+        // Mobile menu toggle with improved animation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains("max-h-0")) {
+                mobileMenu.classList.remove("max-h-0");
+                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+            } else {
+                mobileMenu.style.maxHeight = "0";
+                // Reset to max-h-0 after transition completes
+                setTimeout(() => {
+                    mobileMenu.classList.add("max-h-0");
+                }, 500);
+            }
+            
+            // Toggle menu icon between menu and x
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon.getAttribute('data-lucide') === 'menu') {
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                const icon = question.querySelector('i[data-lucide="chevron-down"]');
+                
+                // Close other open FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.querySelector('.faq-answer').classList.add('hidden');
+                        item.querySelector('i[data-lucide="chevron-down"]').style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                // Toggle current FAQ
+                answer.classList.toggle('hidden');
+                icon.style.transform = answer.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message (you would integrate with your backend here)
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i data-lucide="check" class="w-5 h-5 mr-2"></i>Message Sent!';
+            button.classList.remove('from-green-600', 'to-emerald-600');
+            button.classList.add('bg-green-500');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-green-500');
+                button.classList.add('from-green-600', 'to-emerald-600');
+                this.reset();
+            }, 3000);
+        });
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.pointerEvents = 'auto';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.pointerEvents = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add intersection observer for additional animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.hover-lift, .animate-float');
+            
+            animatedElements.forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    element.style.transition = 'all 0.3s ease';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

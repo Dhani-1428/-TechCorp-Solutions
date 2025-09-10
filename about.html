@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - TechCorp Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.8); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-fadeInUp { animation: fadeInUp 1s ease-out forwards; }
+        .animate-gradient { 
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+        }
+        .hover-lift { transition: transform 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-10px); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #16a34a; }
+
+        /* Mobile menu animation */
+        .mobile-menu-transition {
+            transition: max-height 0.5s ease, opacity 0.3s ease;
+        }
+
+        /* Added light sea green background */
+        body {
+            background-color: #f0fdfa; /* Light sea green background */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Container to prevent horizontal overflow */
+        .container {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced animations for team section */
+        .team-member {
+            transition: all 0.4s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Stats counter animation */
+        .counter {
+            transition: all 0.8s ease;
+        }
+        
+        /* Mobile menu button fix */
+        @media (max-width: 767px) {
+            /* Fix for mobile menu button positioning */
+            .nav-container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            /* Fix for hero text overflow */
+            .hero-heading {
+                font-size: 2.5rem !important;
+                line-height: 1.2;
+                padding: 0 1rem;
+            }
+            
+            .hero-subheading {
+                font-size: 1.1rem !important;
+                padding: 0 1rem;
+            }
+            
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+                white-space: normal;
+                line-height: 1.4;
+                margin: 0 1rem;
+            }
+            
+            /* Ensure text doesn't get cut off */
+            .text-overflow-fix {
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            /* Fix for grid layout in values section */
+            .md\:grid-col-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased container">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-200 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 nav-container">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-green-600 animate-pulse-glow">TechCorp Solutions</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Home</a>
+                        <a href="about.html" class="bg-green-600 text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:bg-green-700 hover:scale-105">About</a>
+                        <a href="services.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Services</a>
+                        <a href="portfolio.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Portfolio</a>
+                        <a href="contact.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button - Fixed positioning -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-green-600 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 mobile-menu-transition max-h-0 overflow-hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-green-600 font-medium hover:bg-green-50 rounded-md">About</a>
+                <a href="services.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Services</a>
+                <a href="portfolio.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Portfolio</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced hero section with professional banner image -->
+    <!-- Hero Banner Section -->
+    <section class="relative pt-24 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <!-- Updated to use new hero background image -->
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Diverse professional team at TechCorp" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-900/80 via-emerald-800/70 to-lime-900/80"></div>
+        </div>
+        
+        <!-- Floating decorative elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-green-200/20 rounded-full animate-float" data-aos="fade-right"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 bg-lime-200/20 rounded-full animate-float" style="animation-delay: 2s;" data-aos="fade-left"></div>
+        <div class="absolute bottom-20 left-20 w-24 h-24 bg-emerald-200/20 rounded-full animate-float" style="animation-delay: 4s;" data-aos="fade-up"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white w-full">
+            <div class="mb-8 w-full" data-aos="fade-up" data-aos-duration="1500">
+                <div class="inline-block mb-4 px-4 py-2 bg-white/20 backdrop-blur-sm text-white rounded-full text-sm font-medium border border-white/30 animate-float hero-badge">
+                    🏆 15+ Years of Excellence in Technology
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight hero-heading text-overflow-fix" data-aos="fade-up" data-aos-delay="200">
+                    About <span class="text-green-300">TechCorp Solutions</span>
+                </h1>
+                <p class="text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed opacity-90 mb-8 hero-subheading text-overflow-fix" data-aos="fade-up" data-aos-delay="400">
+                    Pioneering digital transformation through innovative technology solutions, exceptional expertise, and unwavering commitment to client success.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center" data-aos="fade-up" data-aos-delay="600">
+                    <a href="contact.html" class="group bg-white text-green-600 hover:bg-green-50 px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-lg flex items-center">
+                        Start Your Journey
+                        <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="portfolio.html" class="group border-2 border-white text-white hover:bg-white hover:text-green-600 px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 flex items-center">
+                        Our Success Stories
+                        <i data-lucide="external-link" class="ml-2 w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce" data-aos="fade-up" data-aos-delay="800">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- The rest of your content remains the same -->
+    <!-- About Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Why Choose <span class="text-green-600">TechCorp Solutions</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    We combine innovative technology with deep industry expertise to deliver solutions that transform businesses and drive sustainable growth in the digital age.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg hover-lift group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mb-6 flex justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center animate-pulse-glow">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-green-600 transition-colors">Proven Results</h3>
+                    <p class="text-gray-600 leading-relaxed">Our track record speaks for itself with over 500 successful projects and a 98% client satisfaction rate. We deliver measurable outcomes that drive business growth and digital transformation.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-lime-50 to-green-50 rounded-2xl p-8 shadow-lg hover-lift group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mb-6 flex justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-lime-600 rounded-full flex items-center justify-center animate-pulse-glow">
+                            <i data-lucide="users" class="w-8 h-8 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-lime-600 transition-colors">Expert Team</h3>
+                    <p class="text-gray-600 leading-relaxed">Our diverse team of 50+ specialists brings decades of combined experience in cutting-edge technologies, ensuring your project is in the most capable hands.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-8 shadow-lg hover-lift group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mb-6 flex justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center animate-pulse-glow">
+                            <i data-lucide="award" class="w-8 h-8 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-emerald-600 transition-colors">Industry Recognition</h3>
+                    <p class="text-gray-600 leading-relaxed">Recognized by industry leaders and awarded for innovation, we consistently set new standards in digital transformation and technology excellence across multiple sectors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1200">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Our Story</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Founded in 2009, TechCorp Solutions began as a small team of passionate developers with a vision to bridge the gap between innovative technology and business success. Over the years, we've grown into a leading technology consultancy, serving clients across various industries.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Our journey has been marked by continuous learning, adaptation, and a relentless pursuit of excellence. We've witnessed the digital transformation of countless businesses and have been proud partners in their success stories.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Today, we continue to push boundaries, embrace emerging technologies, and deliver solutions that not only meet current needs but also prepare our clients for future challenges and opportunities.
+                    </p>
+                </div>
+                <div data-aos="fade-left" data-aos-duration="1200" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80" alt="Our team collaborating in modern office" class="rounded-2xl shadow-lg w-full h-96 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-green-600 text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="15">0</div>
+                    <div class="text-lg">Years Experience</div>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="500">0</div>
+                    <div class="text-lg">Projects Completed</div>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="98">0</div>
+                    <div class="text-lg">Client Satisfaction</div>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="50">0</div>
+                    <div class="text-lg">Team Members</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Our <span class="text-green-600">Values</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    The principles that guide everything we do and shape our relationships with clients, partners, and team members.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-600 transition-colors">
+                        <i data-lucide="lightbulb" class="w-10 h-10 text-green-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Innovation</h3>
+                    <p class="text-gray-600">Constantly exploring new technologies and creative solutions to solve complex challenges.</p>
+                </div>
+
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-lime-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-lime-600 transition-colors">
+                        <i data-lucide="heart" class="w-10 h-10 text-lime-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Integrity</h3>
+                    <p class="text-gray-600">Building trust through transparency, honesty, and ethical business practices.</p>
+                </div>
+
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-emerald-600 transition-colors">
+                        <i data-lucide="target" class="w-10 h-10 text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Excellence</h3>
+                    <p class="text-gray-600">Delivering exceptional quality in every project and exceeding client expectations.</p>
+                </div>
+
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-teal-600 transition-colors">
+                        <i data-lucide="users" class="w-10 h-10 text-teal-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Collaboration</h3>
+                    <p class="text-gray-600">Working closely with clients as partners to achieve shared goals and success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Leadership <span class="text-green-600">Team</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Meet the visionary leaders driving innovation and excellence at TechCorp Solutions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="team-member bg-white rounded-2xl p-6 shadow-lg text-center" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sarah Johnson - CEO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Sarah Johnson</h3>
+                    <p class="text-green-600 font-medium mb-4">CEO & Founder</p>
+                    <p class="text-gray-600">Visionary leader with 20+ years in tech innovation and business strategy.</p>
+                </div>
+                
+                <div class="team-member bg-white rounded-2xl p-6 shadow-lg text-center" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Michael Chen - CTO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Michael Chen</h3>
+                    <p class="text-green-600 font-medium mb-4">Chief Technology Officer</p>
+                    <p class="text-gray-600">Tech evangelist specializing in AI, machine learning and cloud architecture.</p>
+                </div>
+                
+                <div class="team-member bg-white rounded-2xl p-6 shadow-lg text-center" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Elena Rodriguez - COO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Elena Rodriguez</h3>
+                    <p class="text-green-600 font-medium mb-4">Chief Operations Officer</p>
+                    <p class="text-gray-600">Operations expert ensuring seamless delivery of all client projects.</p>
+                </div>
+                
+                <div class="team-member bg-white rounded-2xl p-6 shadow-lg text-center" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="David Kim - CMO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">David Kim</h3>
+                    <p class="text-green-600 font-medium mb-4">Chief Marketing Officer</p>
+                    <p class="text-gray-600">Digital marketing strategist with expertise in brand development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-green-600 via-lime-600 to-emerald-600 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="max-w-7xl mx-auto relative z-10 text-center text-white" data-aos="fade-up">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Ready to Transform Your Business?</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto leading-relaxed opacity-90">
+                Let's discuss how our innovative solutions can drive growth, efficiency, and competitive advantage for your organization.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="contact.html" class="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-full font-bold transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
+                    Get Started Today
+                    <i data-lucide="arrow-right" class="inline-block ml-2 w-5 h-5"></i>
+                </a>
+                <a href="portfolio.html" class="border-2 border-white text-white hover:bg-white hover:text-green-600 px-8 py-4 rounded-full font-bold transition-all duration-300 bg-transparent">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-green-400 mb-4">TechCorp Solutions</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Transforming businesses through innovative technology solutions and digital excellence.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-300 hover:text-green-400 transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-green-400 transition-colors">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-300 hover:text-green-400 transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-green-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-green-400"></i>
+                            123 Innovation Drive, Tech City
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2 text-green-400"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2 text-green-400"></i>
+                            hello@techcorpsolutions.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 TechCorp Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/1234567890" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 z-50 animate-pulse-glow">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 w-12 h-12 bg-gray-800 hover:bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 z-50 opacity-0 pointer-events-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Initialize AOS with enhanced settings
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic',
+            delay: 100
+        });
+
+        // Mobile menu toggle with improved animation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains("max-h-0")) {
+                mobileMenu.classList.remove("max-h-0");
+                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+            } else {
+                mobileMenu.style.maxHeight = "0";
+                // Reset to max-h-0 after transition completes
+                setTimeout(() => {
+                    mobileMenu.classList.add("max-h-0");
+                }, 500);
+            }
+            
+            // Toggle menu icon between menu and x
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon.getAttribute('data-lucide') === 'menu') {
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Counter animation for stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach((counter, index) => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                        // Add suffix for percentage
+                        if (target === 98) {
+                            counter.textContent = target + '%';
+                        } else if (target === 500) {
+                            counter.textContent = target + '+';
+                        } else if (target === 15) {
+                            counter.textContent = target + '+';
+                        } else if (target === 50) {
+                            counter.textContent = target + '+';
+                        }
+                    }
+                };
+                
+                // Stagger the animation start
+                setTimeout(() => {
+                    updateCounter();
+                }, index * 200);
+            });
+        }
+
+        // Trigger counter animation when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.counter').parentElement.parentElement;
+        observer.observe(statsSection);
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.pointerEvents = 'auto';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.pointerEvents = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Enhanced hover effects for team members
+        document.querySelectorAll('.team-member').forEach(member => {
+            member.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s ease';
+            });
+        });
+    </script>
+</body>
+</html>

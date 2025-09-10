@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - TechCorp Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.8); }
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInBounce {
+            0% { transform: translateX(-30px); opacity: 0; }
+            60% { transform: translateX(10px); opacity: 0.8; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .animate-gradient { 
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
+        .animate-slide-bounce { animation: slideInBounce 0.8s ease-out; }
+        .hover-lift { transition: transform 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-10px); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #16a34a; }
+
+        /* Mobile menu transition */
+        .mobile-menu-transition {
+            transition: max-height 0.5s ease, opacity 0.3s ease;
+        }
+
+        /* Service card hover effects */
+        .service-card {
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Process step animations */
+        .process-step {
+            transition: all 0.4s ease;
+        }
+
+        .process-step:hover {
+            transform: scale(1.05);
+        }
+
+        /* Added light sea green background */
+        body {
+            background-color: #f0fdfa; /* Light sea green background */
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-200 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-green-600 animate-pulse-glow">TechCorp Solutions</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Home</a>
+                        <a href="about.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">About</a>
+                        <a href="services.html" class="bg-green-600 text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:bg-green-700 hover:scale-105">Services</a>
+                        <a href="portfolio.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Portfolio</a>
+                        <a href="contact.html" class="text-gray-700 hover:text-green-600 transition-colors font-medium hover:scale-105 transform">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-green-600 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 mobile-menu-transition max-h-0 overflow-hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">About</a>
+                <a href="services.html" class="block px-3 py-2 text-green-600 font-medium hover:bg-green-50 rounded-md">Services</a>
+                <a href="portfolio.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Portfolio</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Updated hero background with new professional image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Modern office with technology" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-900/80 via-emerald-800/70 to-lime-900/80"></div>
+        </div>
+        
+        <!-- Floating decorative elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-green-200/20 rounded-full animate-float" data-aos="fade-right"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 bg-lime-200/20 rounded-full animate-float" style="animation-delay: 2s;" data-aos="fade-left"></div>
+        <div class="absolute bottom-20 left-20 w-24 h-24 bg-emerald-200/20 rounded-full animate-float" style="animation-delay: 4s;" data-aos="fade-up"></div>
+        
+        <div class="max-w-7xl mx-auto text-center relative z-10 text-white">
+            <div class="inline-block mb-4 px-4 py-2 bg-white/20 backdrop-blur-sm text-white rounded-full text-sm font-medium border border-white/30 animate-slide-bounce" data-aos="fade-up">
+                💼 Comprehensive Technology Solutions
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-up" data-aos-delay="100">
+                Our <span class="text-green-300">Services</span>
+            </h1>
+            <p class="text-xl max-w-3xl mx-auto leading-relaxed mb-8 opacity-90" data-aos="fade-up" data-aos-delay="200">
+                Discover our comprehensive suite of technology services designed to transform your business and drive digital innovation.
+            </p>
+            
+            <!-- Enhanced CTA buttons for hero section -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8" data-aos="fade-up" data-aos-delay="300">
+                <a href="contact.html" class="group bg-white text-green-600 hover:bg-green-50 px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-lg flex items-center">
+                    Get Started Today
+                    <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="portfolio.html" class="group border-2 border-white text-white hover:bg-white hover:text-green-600 px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 flex items-center">
+                    View Our Work
+                    <i data-lucide="external-link" class="ml-2 w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Added scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce" data-aos="fade-up" data-aos-delay="400">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform animate-pulse-glow">
+                            <i data-lucide="code" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Web Development</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Custom web applications and responsive websites built with modern technologies to drive your business forward.</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-600 mr-2"></i>Responsive Design</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-600 mr-2"></i>Progressive Web Apps</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-600 mr-2"></i>E-commerce Solutions</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="text-green-600 hover:text-green-700 font-medium flex items-center mt-4">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-gradient-to-br from-lime-50 to-green-50 rounded-2xl p-8 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-lime-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform animate-pulse-glow">
+                            <i data-lucide="smartphone" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Mobile Development</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Native and cross-platform mobile applications that deliver exceptional user experiences across all devices.</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-600 mr-2"></i>iOS & Android</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-600 mr-2"></i>React Native</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-600 mr-2"></i>Flutter Development</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="text-lime-600 hover:text-lime-700 font-medium flex items-center mt-4">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-gradient-to-br from-emerald-50 to-lime-50 rounded-2xl p-8 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform animate-pulse-glow">
+                            <i data-lucide="cloud" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Cloud Solutions</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Scalable cloud infrastructure and services to optimize performance, security, and cost-efficiency.</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mr-2"></i>AWS & Azure</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mr-2"></i>DevOps & CI/CD</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mr-2"></i>Microservices</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="text-emerald-600 hover:text-emerald-700 font-medium flex items-center mt-4">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-gradient-to-br from-green-50 to-lime-50 rounded-2xl p-8 group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform animate-pulse-glow">
+                            <i data-lucide="brain" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">AI & Machine Learning</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Intelligent solutions leveraging artificial intelligence to automate processes and extract valuable insights.</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-600 mr-2"></i>Predictive Analytics</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-600 mr-2"></i>Natural Language Processing</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-600 mr-2"></i>Computer Vision</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="text-green-600 hover:text-green-700 font-medium flex items-center mt-4">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-gradient-to-br from-lime-50 to-emerald-50 rounded-2xl p-8 group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-lime-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform animate-pulse-glow">
+                            <i data-lucide="database" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Data Analytics</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Transform your data into actionable insights with advanced analytics and visualization solutions.</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-600 mr-2"></i>Business Intelligence</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-600 mr-2"></i>Data Visualization</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-600 mr-2"></i>Real-time Analytics</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="text-lime-600 hover:text-lime-700 font-medium flex items-center mt-4">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-gradient-to-br from-emerald-50 to-green-50 rounded-2xl p-8 group" data-aos="fade-up" data-aos-delay="600">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform animate-pulse-glow">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Cybersecurity</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Comprehensive security solutions to protect your digital assets and ensure regulatory compliance.</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mr-2"></i>Security Audits</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mr-2"></i>Penetration Testing</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mr-2"></i>Compliance Management</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="text-emerald-600 hover:text-emerald-700 font-medium flex items-center mt-4">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Our <span class="text-green-600">Process</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    A structured approach to delivering exceptional results through collaboration, innovation, and technical excellence.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center group process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform shadow-lg">
+                            <span class="text-2xl font-bold text-white">1</span>
+                        </div>
+                        <div class="hidden md:block absolute top-10 left-full w-full h-0.5 bg-green-200"></div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Discovery</h3>
+                    <p class="text-gray-600">We analyze your business needs, goals, and challenges to create a comprehensive project roadmap.</p>
+                </div>
+
+                <div class="text-center group process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-lime-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform shadow-lg">
+                            <span class="text-2xl font-bold text-white">2</span>
+                        </div>
+                        <div class="hidden md:block absolute top-10 left-full w-full h-0.5 bg-lime-200"></div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Strategy</h3>
+                    <p class="text-gray-600">We develop a tailored strategy that aligns technology solutions with your business objectives.</p>
+                </div>
+
+                <div class="text-center group process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-emerald-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform shadow-lg">
+                            <span class="text-2xl font-bold text-white">3</span>
+                        </div>
+                        <div class="hidden md:block absolute top-10 left-full w-full h-0.5 bg-emerald-200"></div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Development</h3>
+                    <p class="text-gray-600">Our expert team builds your solution using agile methodologies and cutting-edge technologies.</p>
+                </div>
+
+                <div class="text-center group process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform shadow-lg">
+                            <span class="text-2xl font-bold text-white">4</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Launch</h3>
+                    <p class="text-gray-600">We deploy your solution and provide ongoing support to ensure long-term success and growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl md:text-5xl font-bold text-green-600 mb-2">500+</div>
+                    <div class="text-lg text-gray-700 font-medium">Projects Completed</div>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl md:text-5xl font-bold text-green-600 mb-2">98%</div>
+                    <div class="text-lg text-gray-700 font-medium">Client Satisfaction</div>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl md:text-5xl font-bold text-green-600 mb-2">15+</div>
+                    <div class="text-lg text-gray-700 font-medium">Years Experience</div>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl md:text-5xl font-bold text-green-600 mb-2">200+</div>
+                    <div class="text-lg text-gray-700 font-medium">Happy Clients</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-green-600 to-emerald-600">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6" data-aos="fade-up">
+                Ready to Transform Your Business?
+            </h2>
+            <p class="text-xl text-green-100 mb-8 leading-relaxed" data-aos="fade-up" data-aos-delay="100">
+                Let's discuss how our innovative solutions can drive growth, efficiency, and competitive advantage for your organization.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
+                <a href="contact.html" class="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-full font-medium transition-all duration-300 hover:scale-105 shadow-lg">
+                    Get Started Today
+                </a>
+                <a href="portfolio.html" class="border-2 border-white text-white hover:bg-white hover:text-green-600 px-8 py-4 rounded-full font-medium transition-all duration-300 hover:scale-105">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-green-400 mb-4">TechCorp Solutions</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Transforming businesses through innovative technology solutions and digital excellence.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-300 hover:text-green-400 transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-green-400 transition-colors">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-300 hover:text-green-400 transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-green-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-green-400"></i>
+                            123 Innovation Drive, Tech City
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2 text-green-400"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2 text-green-400"></i>
+                            hello@techcorpsolutions.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 TechCorp Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/1234567890" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 z-50 animate-pulse-glow">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 w-12 h-12 bg-gray-800 hover:bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 z-50 opacity-0 pointer-events-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Initialize AOS with enhanced settings
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic',
+            delay: 100
+        });
+
+        // Mobile menu toggle with improved animation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains("max-h-0")) {
+                mobileMenu.classList.remove("max-h-0");
+                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+            } else {
+                mobileMenu.style.maxHeight = "0";
+                // Reset to max-h-0 after transition completes
+                setTimeout(() => {
+                    mobileMenu.classList.add("max-h-0");
+                }, 500);
+            }
+            
+            // Toggle menu icon between menu and x
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon.getAttribute('data-lucide') === 'menu') {
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.pointerEvents = 'auto';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.pointerEvents = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Enhanced hover effects for service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s ease';
+            });
+        });
+    </script>
+</body>
+</html>
